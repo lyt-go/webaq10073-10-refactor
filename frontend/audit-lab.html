@@ -7,8 +7,23 @@
   </head>
   <body>
     <main>
-      <nav aria-label="页面导航"><a href="./">返回打包审计台</a> · <a href="#review">预算复核</a> · <a href="#reports">审计签发</a></nav>
+      <nav aria-label="页面导航"><a href="./">返回打包审计台</a> · <a href="#review">预算复核</a> · <a href="#handoff">目录交班</a> · <a href="#reports">审计签发</a></nav>
       <h1>产物取证与预算复核</h1>
+
+      <section aria-labelledby="release-heading" class="release-section">
+        <h2 id="release-heading">发布版本</h2>
+        <form id="release-form">
+          <label>当前发布
+            <select id="release-select" name="release" data-testid="release-select">
+              <option value="v1">旧版发布（v1.0.0）</option>
+              <option value="v2">新版发布（v2.0.0）</option>
+            </select>
+          </label>
+          <button type="button" id="release-refresh" data-testid="release-refresh">重新读取该版本清单</button>
+          <p id="release-status" class="release-status" role="status" aria-live="polite">尚未读取清单</p>
+        </form>
+      </section>
+
       <section aria-labelledby="record-heading">
         <h2 id="record-heading">浏览器取证</h2>
         <form id="capture-form">
@@ -20,18 +35,43 @@
               <option value="catalogue">资源目录</option>
             </select>
           </label>
-          <label><input id="detail" name="detail" type="checkbox"> 同时打开详情</label>
+          <label><input id="detail" name="detail" type="checkbox" checked> 同时打开详情</label>
           <button>采集该入口</button>
         </form>
         <p id="capture-status" role="status"></p>
+
+        <fieldset class="detail-open">
+          <legend>同次观察打开详情（图谱与目录共用同一份清单读取）</legend>
+          <button type="button" id="open-graph-detail" data-testid="open-graph-detail">打开图谱详情</button>
+          <button type="button" id="open-catalogue-detail" data-testid="open-catalogue-detail">打开资源目录详情</button>
+          <p id="detail-open-status" role="status"></p>
+        </fieldset>
+
         <div id="result" aria-live="polite"></div>
         <label>采集记录 <select id="evidence-select"></select></label>
         <table>
-          <caption>该次操作的实际资源请求</caption>
+          <caption>该次操作的实际资源请求（传输 B 来自浏览器 Resource Timing 实采）</caption>
           <thead><tr><th scope="col">资源</th><th scope="col">发起方式</th><th scope="col">开始 ms</th><th scope="col">结束 ms</th><th scope="col">传输 B</th><th scope="col">响应体 B</th></tr></thead>
           <tbody id="resources"></tbody>
         </table>
       </section>
+
+      <section id="catalog-panel" aria-labelledby="catalog-heading">
+        <h2 id="catalog-heading">资源目录清单与版本差异</h2>
+        <p id="manifest-diff-summary" role="status">选择发布版本后读取构建清单，按清单顺序列出全部目录资源。</p>
+        <form id="catalog-filter-form" class="catalog-filters">
+          <label>查找资源 <input id="catalog-filter" type="search" placeholder="例如 catalogue-late-added" data-testid="catalog-filter"></label>
+          <label><input id="catalog-diff-only" type="checkbox"> 只看差异资源</label>
+          <span id="catalog-count" class="catalog-count"></span>
+        </form>
+        <div class="diff-resources" id="diff-resource-list" aria-live="polite"></div>
+        <table id="catalog-resource-table">
+          <caption>当前发布清单中的全部资源（按清单顺序，新增资源即使排在旧资源之后也完整列出）</caption>
+          <thead><tr><th scope="col">资源</th><th scope="col">类型</th><th scope="col">清单归属键</th><th scope="col">相对另一发布</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
       <section id="review" aria-labelledby="review-heading">
         <h2 id="review-heading">预算复核</h2>
         <form id="review-form">
@@ -41,6 +81,13 @@
         <p id="review-status" role="status"></p>
         <ul id="reviews"></ul>
       </section>
+
+      <section id="handoff" aria-labelledby="handoff-heading">
+        <h2 id="handoff-heading">资源目录待办与接班人交接</h2>
+        <p id="handover-status" role="status" aria-live="polite"></p>
+        <ul id="todo-list" class="todo-list" data-testid="todo-list"></ul>
+      </section>
+
       <section id="reports" aria-labelledby="reports-heading">
         <h2 id="reports-heading">审计签发</h2>
         <form id="publish-form">
@@ -49,6 +96,7 @@
         </form>
         <p id="publish-status" role="status"></p>
         <ul id="report-list"></ul>
+        <p id="verify-status" role="status"></p>
       </section>
     </main>
     <script type="module" src="./audit-lab/main.js"></script>

@@ -13,3 +13,61 @@ caption { text-align: left; font-weight: 600; }
 th, td { border-bottom: 1px solid #e4ebf4; padding: 0.4rem; overflow-wrap: anywhere; }
 td:nth-child(n+3) { font-variant-numeric: tabular-nums; }
 [role="status"] { min-height: 1.5em; }
+
+/* 发布版本条 */
+.release-section { background: #eef4fc; }
+.release-section form { gap: 1rem; }
+.release-status { margin: 0; color: #33506f; font-size: 0.92rem; flex-basis: 100%; }
+
+/* 详情快捷打开 */
+.detail-open { border: 1px dashed #9db6d6; border-radius: 0.6rem; padding: 0.7rem 1rem; margin: 0.9rem 0; }
+.detail-open legend { font-weight: 600; padding: 0 0.4rem; color: #21589c; }
+.detail-open button { margin-right: 0.6rem; }
+#detail-open-status { margin: 0.5rem 0 0; min-height: 1.5em; color: #33506f; }
+
+/* 目录清单与差异 */
+.catalog-filters { align-items: flex-end; }
+.catalog-filters label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.9rem; }
+.catalog-count { color: #567; font-size: 0.9rem; }
+.diff-resources { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0; }
+.diff-chip { font-size: 0.82rem; padding: 0.2rem 0.6rem; border-radius: 999px; background: #eef2f7; color: #1d2b40; border: 1px solid #d4dfed; }
+.diff-chip.diff-added { background: #e6f6ec; border-color: #9ed8b3; color: #176b38; }
+.diff-chip.diff-changed { background: #fff4e0; border-color: #ecc987; color: #8a5a00; }
+.diff-chip.diff-removed { background: #fdecec; border-color: #eeb3b3; color: #9b1c1c; }
+.diff-empty { color: #567; font-size: 0.9rem; }
+#catalog-resource-table .diff-badge { font-size: 0.78rem; padding: 0.1rem 0.5rem; border-radius: 999px; }
+.diff-badge.diff-added { background: #e6f6ec; color: #176b38; }
+.diff-badge.diff-changed { background: #fff4e0; color: #8a5a00; }
+.diff-badge.diff-removed { background: #fdecec; color: #9b1c1c; }
+.diff-badge.diff-same { background: #eef2f7; color: #567; }
+.catalog-row.diff-added td { background: #f3fbf6; }
+.catalog-row.diff-changed td { background: #fffaf0; }
+.muted { color: #66788f; font-size: 0.86rem; }
+
+/* 待办与交班 */
+.todo-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.7rem; }
+.todo-item { border: 1px solid #dbe4ef; border-radius: 0.6rem; padding: 0.7rem 1rem; background: #fbfdff; }
+.todo-item.todo-status-waiting { border-color: #e3c98f; background: #fffaf0; }
+.todo-item.todo-status-closed-superseded { border-color: #c7d2e0; background: #f4f6f9; }
+.todo-item.todo-status-issued { border-color: #9ed8b3; background: #f5fcf8; }
+.todo-head { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; justify-content: space-between; }
+.todo-badge { font-size: 0.82rem; padding: 0.12rem 0.6rem; border-radius: 999px; background: #eef2f7; color: #33506f; }
+.badge-waiting { background: #fff4e0; color: #8a5a00; }
+.badge-ready { background: #e8f0fe; color: #17498d; }
+.badge-reviewed { background: #e6f0ff; color: #1d4f91; }
+.badge-issued { background: #e6f6ec; color: #176b38; }
+.badge-closed-superseded { background: #eceff4; color: #567; }
+.badge-failed { background: #fdecec; color: #9b1c1c; }
+.todo-meta { margin: 0.35rem 0; }
+.todo-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.todo-actions button { font-size: 0.9rem; padding: 0.3rem 0.7rem; }
+button.secondary-action { background: #5b6b80; }
+.handover-ok { color: #176b38; font-weight: 600; }
+.handover-bad { color: #9b1c1c; font-weight: 600; }
+.check-ok { color: #176b38; }
+.check-bad { color: #9b1c1c; }
+.verify-report { font-size: 0.82rem; padding: 0.15rem 0.55rem; margin-left: 0.6rem; background: #3d6b4f; }
+.verify-ok { color: #176b38; }
+.verify-bad { color: #9b1c1c; }
+#verify-status ul { margin: 0.3rem 0 0; padding-left: 1.2rem; }
+#report-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-bottom: 0.35rem; }

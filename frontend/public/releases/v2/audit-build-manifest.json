@@ -1,0 +1,79 @@
+{
+  "audit-lab.html": {
+    "file": "assets/audit-lab-v1.js",
+    "name": "auditLab",
+    "src": "audit-lab.html",
+    "isEntry": true,
+    "imports": ["_build-material-v1.js", "_modulepreload-polyfill-v1.js"],
+    "dynamicImports": [
+      "audit-lab/targets/graph.js",
+      "audit-lab/targets/compat.js",
+      "audit-lab/targets/catalogue.js",
+      "audit-lab/targets/catalogue-diff.js"
+    ],
+    "css": ["assets/audit-lab-v1.css"]
+  },
+  "_build-material-v1.js": {
+    "file": "assets/build-material-v1.js",
+    "name": "build-material",
+    "src": "audit-lab/targets/build-material.js"
+  },
+  "_modulepreload-polyfill-v1.js": {
+    "file": "assets/modulepreload-polyfill-v1.js",
+    "name": "modulepreload-polyfill"
+  },
+  "audit-lab/targets/graph.js": {
+    "file": "assets/graph-v1.js",
+    "name": "graph",
+    "src": "audit-lab/targets/graph.js",
+    "isDynamicEntry": true,
+    "imports": ["_build-material-v1.js"],
+    "dynamicImports": ["audit-lab/targets/graph-details.js", "audit-lab/targets/placement.js"]
+  },
+  "audit-lab/targets/graph-details.js": {
+    "file": "assets/graph-details-v1.js",
+    "name": "graph-details",
+    "src": "audit-lab/targets/graph-details.js",
+    "isDynamicEntry": true,
+    "imports": ["_build-material-v1.js"]
+  },
+  "audit-lab/targets/catalogue.js": {
+    "file": "assets/catalogue-v1.js",
+    "name": "catalogue",
+    "src": "audit-lab/targets/catalogue.js",
+    "isDynamicEntry": true,
+    "imports": ["_build-material-v1.js"],
+    "dynamicImports": ["audit-lab/targets/placement.js"],
+    "assets": ["assets/catalogue-index-v1.json"]
+  },
+  "audit-lab/targets/placement.js": {
+    "file": "assets/placement-v1.js",
+    "name": "placement",
+    "src": "audit-lab/targets/placement.js",
+    "isDynamicEntry": true
+  },
+  "audit-lab/targets/compat.js": {
+    "file": "assets/compat-v1.js",
+    "name": "compat",
+    "src": "audit-lab/targets/compat.js",
+    "isDynamicEntry": true
+  },
+  "assets/report-rules.js": {
+    "file": "assets/report-rules-v2.js",
+    "name": "report-rules",
+    "src": "audit-lab/rules/report-rules.js"
+  },
+  "assets/handover.js": {
+    "file": "assets/handover-v1.js",
+    "name": "handover",
+    "src": "audit-lab/handover.js"
+  },
+  "audit-lab/targets/catalogue-diff.js": {
+    "file": "assets/catalogue-late-added-v2.js",
+    "name": "catalogue-diff",
+    "src": "audit-lab/targets/catalogue-diff.js",
+    "isDynamicEntry": true,
+    "imports": ["_build-material-v1.js"],
+    "assets": ["assets/catalogue-late-added-data-v2.json"]
+  }
+}

@@ -44,6 +44,31 @@ npm run build
 - 产物取证与预算复核可读取当前构建资源和页面请求记录。
 - 分包方案实测可运行依赖路径、产物差异、双语交接、分段报告和制品摘要五种场景。运行记录包含实际浏览器传输字节和业务结果，可选择一笔记录按预算签发并下载回执。
 
+### 产物取证页（`audit-lab.html`）的清单与交班约定
+
+- 图谱详情（`audit-lab/targets/graph-details.js`）与资源目录详情（`audit-lab/targets/catalogue.js`）
+  共用 `audit-lab/targets/build-material.js` → `audit-lab/manifest-store.js` 的清单读取：
+  清单按发布版本（`audit-lab/releases.js` 中的 `v1` 旧版 / `v2` 新版，材料位于
+  `frontend/public/releases/<版本>/audit-build-manifest.json`）分槽缓存，同版本并发读取共享
+  同一个 in-flight 请求；同一页面、同一生产版本成功读取后再次打开详情不再发起网络传输。
+- 切换发布版本只改变后续读取的版本槽；旧版本迟到的清单响应只写回旧槽，不会覆盖当前版本材料，
+  也不会让新旧两条业务链互相串用清单。每条采集证据都固定其 `releaseId`、清单地址与指纹，
+  预算复核和签发报告沿证据链绑定发布版本。
+- `audit-lab/manifest-diff.js` 按清单插入顺序枚举全部资源（不做前 N 条截断），
+  计算新旧清单的新增/变更/移除；即使新增资源排在旧版已有资源之后，也会出现在
+  “资源目录清单与版本差异”表中并可用关键字或“只看差异”查到。
+- 台账仍保存在 `bundle-audit-desk:browser-evidence-v1`（`audit-lab/ledger.js`），
+  在证据/复核/报告之外增加资源目录待办 `todos` 与交班链：旧目录待办可“按原记录完成旧版复核并签发”
+  （路径 A），也可用新版全套材料另立复核并把旧待办置为 `closed-superseded`、收敛出唯一接续待办
+  （路径 B）。同一复核最多签发一份报告，已结束/已签发的旧待办不能再办理，
+  避免“旧目录待办 + 由它转来的一笔”重复签发；旧签发意见可用“按原证明核查”
+  重算报告→复核→采集的实采字节、构建入口与清单指纹链。
+- 页面暴露 `window.auditForensics`（`setRelease`、`openDetail`、`runCapture`、`store`、
+  `listHandoverItems`、`verifyReport` 与 `actions`），供场景脚本驱动同一套核心语义。
+- 开发服务器在执行过 `npm run build` 后，会通过 `vite.config.ts` 的开发中间件把
+  `dist/audit-build-manifest.json` 挂到原始 `/audit-build-manifest.json` 地址；
+  版本夹具则由 `public/releases/` 同时供 dev 与 preview 使用。
+
 ## 业务模块
 
 | 模块 | 目录 | 业务对象 | 主要字段 |

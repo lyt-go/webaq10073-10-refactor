@@ -1,7 +1,11 @@
-import { readBuildManifest } from './build-material.js'
+import { readDetailManifest } from './build-material.js'
 
-export async function graphEdges() {
-  const manifest = await readBuildManifest()
+// 由构建清单还原构建关系：从取证入口 audit-lab.html 出发，
+// 按同步 imports / 按需 dynamicImports 遍历，保留“同步/按需 父 → 子”关系文案。
+export async function graphEdges(releaseIdOrManifest) {
+  const manifest = releaseIdOrManifest && typeof releaseIdOrManifest === 'object'
+    ? releaseIdOrManifest
+    : await readDetailManifest(releaseIdOrManifest ?? undefined)
   const root = manifest['audit-lab.html']
   if (!root) throw new Error('构建清单缺少取证入口')
 
